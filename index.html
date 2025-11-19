@@ -1,0 +1,34 @@
+<html>
+
+<head>
+    <title>Agent UI</title>
+</head>
+
+<body>
+
+    <h2>Ask an Agent</h2>
+    <textarea id="prompt" rows="4" cols="50" placeholder="Enter your query here..."></textarea><br><br>
+    <button onclick="sendPrompt()">Submit</button>
+    <div id="response"></div>
+
+    <script nonce="">
+        async function sendPrompt() {
+            const prompt = document.getElementById('prompt').value;
+            const responseDiv = document.getElementById('response');
+            responseDiv.innerHTML = "Processing...";
+
+            const response = await fetch('/ask', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ prompt: prompt })
+            });
+
+            const data = await response.json();
+            responseDiv.innerHTML = "<h3>Response:</h3><pre>" + JSON.stringify(data, null, 2) + "</pre>";
+        }
+    </script>
+</body>
+
+</html>
